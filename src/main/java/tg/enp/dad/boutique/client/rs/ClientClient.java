@@ -5,7 +5,7 @@
 package tg.enp.dad.boutique.client.rs;
 
 import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.client.Client;
+import tg.enp.dad.boutique.Client;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.GenericType;
 import jakarta.ws.rs.core.MediaType;
@@ -85,7 +85,7 @@ public class ClientClient {
             return response.readEntity(new GenericType<List<Client>>() {});
         }
         System.out.println("Error : " + response.getStatus());
-        return Collections.EMPTY_LIST;
+        return Collections.emptyList();
     }
     
     public long compter() {

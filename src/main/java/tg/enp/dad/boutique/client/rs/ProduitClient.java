@@ -15,7 +15,6 @@ import jakarta.ws.rs.core.Response;
 import java.util.LinkedList;
 import java.util.List;
 import tg.enp.dad.boutique.Produit;
-import tg.enp.dad.boutique.service.ProduitService;
 
 /**
  *
@@ -31,7 +30,7 @@ public class ProduitClient {
     private List<Produit> liste;
     
     private ProduitClient(){
-       this.liste = new LinkedList<>();
+//       this.liste = new LinkedList<>();
     }
     
     public synchronized static ProduitClient getInstance(){
@@ -41,7 +40,7 @@ public class ProduitClient {
         return instance;
     }
     
-    public void status(Response response){
+    private void status(Response response){
         if (response.getStatusInfo().getFamily() != Response.Status.Family.SUCCESSFUL) {
             throw new IllegalStateException("Erreur du service web : " + response.getStatus());
         }
@@ -56,7 +55,7 @@ public class ProduitClient {
                 .post(Entity.entity(p, MediaType.APPLICATION_JSON));
         status(response);
         }catch(ProcessingException e){
-            throw new ProcessingException(" Erreur : " + e);
+            throw new ProcessingException(" Erreur : ", e);
         }
     }
     
@@ -70,7 +69,7 @@ public class ProduitClient {
                 .put(Entity.entity(p, MediaType.APPLICATION_JSON));
         status(response);
         }catch(ProcessingException e){
-            throw new ProcessingException("Erreur : " + e);
+            throw new ProcessingException("Erreur : ", e);
         }
     }
     
@@ -80,6 +79,7 @@ public class ProduitClient {
         Response response = target
                 .path("/trouver")
                 .path("/{id}")
+                .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)
                 .get();
         if(response.getStatus() == Response.Status.OK.getStatusCode()){
@@ -90,16 +90,15 @@ public class ProduitClient {
     
     //suprimer un produit
     public void supprimer(long id){
-        try{
+        try {
             Response response = target
-                .path("/{id}")
-                .request(MediaType.APPLICATION_JSON)
-                .delete();
-        if(response.getStatus() != 200 && response.getStatus() != 204){
-            System.out.println("Error : " + response.getStatus());
-        }
-        }catch(ProcessingException e){
-            throw new ProcessingException("Erreur : ");
+                    .path("/{id}")
+                    .resolveTemplate("id", id)
+                    .request(MediaType.APPLICATION_JSON)
+                    .delete();
+            status(response);
+        } catch (ProcessingException e) {
+            throw new ProcessingException("Erreur : ", e);
         }
     }
     //compter le nombre de produit
@@ -118,7 +117,7 @@ public class ProduitClient {
         }
         return response.readEntity(new GenericType<List<Produit>>() {});
         }catch(ProcessingException e){
-            throw new ProcessingException("Erreur : " + e);
+            throw new ProcessingException("Erreur : ", e);
         }
     }
     
