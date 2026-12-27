@@ -35,7 +35,7 @@ public class EmployeClient {
     
     public void ajouter(Employe e) {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Employe")
                 .request()
                 .post(Entity.entity(e, MediaType.APPLICATION_JSON));
         if (response.getStatus() != 200) {
@@ -45,7 +45,7 @@ public class EmployeClient {
     
     public void modifier(Employe e) {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Employe")
                 .request()
                 .put(Entity.entity(e, MediaType.APPLICATION_JSON));
         if (response.getStatus() != 200) {
@@ -55,7 +55,7 @@ public class EmployeClient {
     
     public Employe trouver(long id) {
         Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/Employe/{id}")
                 .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)
                 .get();
@@ -67,7 +67,7 @@ public class EmployeClient {
     
     public void supprimer(long id) {
         Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/Employe/{id}")
                 .resolveTemplate("id", id)
                 .request()
                 .delete();
@@ -78,7 +78,7 @@ public class EmployeClient {
     
     public List<Employe> lister() {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Employe")
                 .request(MediaType.APPLICATION_JSON)
                 .get();
         if (response.getStatus() == Response.Status.OK.getStatusCode()) {
@@ -90,7 +90,7 @@ public class EmployeClient {
     
     public long compter() {
         Response response = client.target(URL)
-                .path("/produit/compter")
+                .path("/Employe/compter")
                 .request(MediaType.TEXT_PLAIN)
                 .get();
         if (response.getStatus() == Response.Status.OK.getStatusCode()) {

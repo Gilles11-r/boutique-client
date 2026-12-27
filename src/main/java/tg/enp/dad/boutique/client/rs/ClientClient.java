@@ -35,7 +35,7 @@ public class ClientClient {
     
     public void ajouter(Client p) {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Client")
                 .request()
                 .post(Entity.entity(p, MediaType.APPLICATION_JSON));
         if (response.getStatus() != 200) {
@@ -45,7 +45,7 @@ public class ClientClient {
     
     public void modifier(Client p) {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Client")
                 .request()
                 .put(Entity.entity(p, MediaType.APPLICATION_JSON));
         if (response.getStatus() != 200) {
@@ -55,7 +55,7 @@ public class ClientClient {
     
     public Client trouver(long id) {
         Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/Client/{id}")
                 .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)
                 .get();
@@ -67,7 +67,7 @@ public class ClientClient {
     
     public void supprimer(long id) {
         Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/Client/{id}")
                 .resolveTemplate("id", id)
                 .request()
                 .delete();
@@ -78,7 +78,7 @@ public class ClientClient {
     
     public List<Client> lister() {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Client")
                 .request(MediaType.APPLICATION_JSON)
                 .get();
         if (response.getStatus() == Response.Status.OK.getStatusCode()) {
@@ -90,7 +90,7 @@ public class ClientClient {
     
     public long compter() {
         Response response = client.target(URL)
-                .path("/produit/compter")
+                .path("/Client/compter")
                 .request(MediaType.TEXT_PLAIN)
                 .get();
         if (response.getStatus() == Response.Status.OK.getStatusCode()) {

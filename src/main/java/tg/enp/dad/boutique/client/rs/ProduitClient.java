@@ -50,7 +50,6 @@ public class ProduitClient {
     public void ajouter(Produit p){
         try{
             Response response = target
-                .path("/ajouter")
                 .request()
                 .post(Entity.entity(p, MediaType.APPLICATION_JSON));
         status(response);
@@ -64,7 +63,6 @@ public class ProduitClient {
     public void modifier(Produit p){
         try{
             Response response = target
-                .path("/modifier")
                 .request()
                 .put(Entity.entity(p, MediaType.APPLICATION_JSON));
         status(response);
@@ -77,7 +75,6 @@ public class ProduitClient {
     
     public Produit trouver(long id){
         Response response = target
-                .path("/trouver")
                 .path("/{id}")
                 .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)

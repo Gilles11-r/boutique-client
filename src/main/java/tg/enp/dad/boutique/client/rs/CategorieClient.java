@@ -36,7 +36,7 @@ public class CategorieClient {
     
     public void ajouter(Categorie c) {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Categorie")
                 .request()
                 .post(Entity.entity(c, MediaType.APPLICATION_JSON));
         if (response.getStatus() != 200) {
@@ -46,7 +46,7 @@ public class CategorieClient {
     
     public void modifier(Categorie c) {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Categorie")
                 .request()
                 .put(Entity.entity(c, MediaType.APPLICATION_JSON));
         if (response.getStatus() != 200) {
@@ -56,7 +56,7 @@ public class CategorieClient {
     
     public Categorie trouver(long id) {
         Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/Categorie/{id}")
                 .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)
                 .get();
@@ -68,7 +68,7 @@ public class CategorieClient {
     
     public void supprimer(long id) {
         Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/Categorie/{id}")
                 .resolveTemplate("id", id)
                 .request()
                 .delete();
@@ -79,7 +79,7 @@ public class CategorieClient {
     
     public List<Categorie> lister() {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Categorie")
                 .request(MediaType.APPLICATION_JSON)
                 .get();
         if (response.getStatus() == Response.Status.OK.getStatusCode()) {
@@ -91,7 +91,7 @@ public class CategorieClient {
     
     public long compter() {
         Response response = client.target(URL)
-                .path("/produit/compter")
+                .path("/Categorie/compter")
                 .request(MediaType.TEXT_PLAIN)
                 .get();
         if (response.getStatus() == Response.Status.OK.getStatusCode()) {

@@ -36,7 +36,7 @@ public class AchatClient {
     
     public void ajouter(Achat a) {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Achat")
                 .request()
                 .post(Entity.entity(a, MediaType.APPLICATION_JSON));
         if (response.getStatus() != 200) {
@@ -46,7 +46,7 @@ public class AchatClient {
     
     public void modifier(Achat a) {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Achat")
                 .request()
                 .put(Entity.entity(a, MediaType.APPLICATION_JSON));
         if (response.getStatus() != 200) {
@@ -56,7 +56,7 @@ public class AchatClient {
     
     public Achat trouver(long id) {
         Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/Achat/{id}")
                 .resolveTemplate("id", id)
                 .request(MediaType.APPLICATION_JSON)
                 .get();
@@ -68,7 +68,7 @@ public class AchatClient {
     
     public void supprimer(long id) {
         Response response = client.target(URL)
-                .path("/produit/{id}")
+                .path("/Achat/{id}")
                 .resolveTemplate("id", id)
                 .request()
                 .delete();
@@ -79,7 +79,7 @@ public class AchatClient {
     
     public List<Achat> lister() {
         Response response = client.target(URL)
-                .path("/produit")
+                .path("/Achat")
                 .request(MediaType.APPLICATION_JSON)
                 .get();
         if (response.getStatus() == Response.Status.OK.getStatusCode()) {
@@ -91,7 +91,7 @@ public class AchatClient {
     
     public long compter() {
         Response response = client.target(URL)
-                .path("/produit/compter")
+                .path("/Achat/compter")
                 .request(MediaType.TEXT_PLAIN)
                 .get();
         if (response.getStatus() == Response.Status.OK.getStatusCode()) {

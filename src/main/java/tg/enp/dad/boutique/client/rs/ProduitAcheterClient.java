@@ -37,7 +37,7 @@ public class ProduitAcheterClient {
     public void ajouter(ProduitAchete pa) {
         try {
             Response response = client.target(URL)
-                    .path("/produit")
+                    .path("/produitAcheter")
                     .request()
                     .post(Entity.entity(pa, MediaType.APPLICATION_JSON));
             if (response.getStatus() != 200) {
@@ -51,7 +51,7 @@ public class ProduitAcheterClient {
     public void modifier(ProduitAchete pa) {
         try {
             Response response = client.target(URL)
-                    .path("/produit")
+                    .path("/produitAcheter")
                     .request()
                     .put(Entity.entity(pa, MediaType.APPLICATION_JSON));
             if (response.getStatus() != 200) {
@@ -65,7 +65,7 @@ public class ProduitAcheterClient {
     public ProduitAchete trouver(long idp, long ida) {
         try {
             Response response = client.target(URL)
-                    .path("/produit/{idp}/{ida}")
+                    .path("/produitAcheter/{idp}/{ida}")
                     .resolveTemplate("idp", idp)
                     .resolveTemplate("ida", ida)
                     .request(MediaType.APPLICATION_JSON)
@@ -82,7 +82,7 @@ public class ProduitAcheterClient {
     public void supprimer(long idp, long ida) {
         try {
             Response response = client.target(URL)
-                    .path("/produit/{idp}/{ida}")
+                    .path("/produitAcheter/{idp}/{ida}")
                     .resolveTemplate("idp", idp)
                     .resolveTemplate("ida", ida)
                     .request()
@@ -98,7 +98,7 @@ public class ProduitAcheterClient {
     public List<ProduitAchete> lister() {
         try {
             Response response = client.target(URL)
-                    .path("/produit")
+                    .path("/produitAcheter")
                     .request(MediaType.APPLICATION_JSON)
                     .get();
             if (response.getStatus() == Response.Status.OK.getStatusCode()) {
@@ -115,7 +115,7 @@ public class ProduitAcheterClient {
     public long compter() {
         try {
             Response response = client.target(URL)
-                    .path("/produit/compter")
+                    .path("/produitAcheter/compter")
                     .request(MediaType.TEXT_PLAIN)
                     .get();
             if (response.getStatus() == Response.Status.OK.getStatusCode()) {
